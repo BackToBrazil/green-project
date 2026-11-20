@@ -13,6 +13,10 @@ public partial class EventsManager : Node
     [Signal]
     public delegate void DialogBoxClosedEventHandler();
 
+    // Battle
+    [Signal]
+    public delegate void BattleStartedEventHandler();
+
     public static EventsManager Instance { get; private set; }
     public override void _Ready()
     {

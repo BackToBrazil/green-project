@@ -19,6 +19,7 @@ config/icon="res://assets/characters/icon.svg"
 
 EventsManager="*uid://b2ofmhjxpwt4x"
 GameState="*uid://b00kywto43diy"
+GameSession="*uid://b0ucrympncpdt"
 
 [display]
 
@@ -40,12 +41,17 @@ folder_colors={
 "res://addons/": "purple",
 "res://assets/": "pink",
 "res://assets/autoloads/": "blue",
+"res://assets/battle/": "green",
 "res://assets/characters/": "red",
 "res://assets/dialog/": "yellow",
 "res://assets/gui/": "teal",
 "res://assets/world/": "orange",
 "res://dark_fantasy_asset_pack/": "green"
 }
+
+[global_group]
+
+spawner="node responsible for spawning characters."
 
 [input]
 
