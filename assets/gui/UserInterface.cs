@@ -11,6 +11,8 @@ public partial class UserInterface : Control
     public PanelContainer ChoiceMenu { get; private set; }
     [Export]
     public GridContainer ChoiceGrid { get; private set; }
+    [Export]
+    public Control BattleView { get; private set; }
 
     private DialogUserInterfaceAdapter _dialogAdapter = null;
     public override void _Ready()

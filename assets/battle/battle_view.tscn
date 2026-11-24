@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://cxireqwpixx0v"]
+
+[ext_resource type="Texture2D" uid="uid://b1tio7y52mh6d" path="res://rifts_of_the_nine_realms_biomes/forest_biome.png" id="1_aabw7"]
+[ext_resource type="Theme" uid="uid://bt86sk4o28lff" path="res://addons/ps1_rpg_menu/themes/night.tres" id="1_pyihe"]
+[ext_resource type="Script" uid="uid://dvoegj21ub26b" path="res://assets/battle/ui/BattleView.cs" id="2_bw3vv"]
+[ext_resource type="Script" uid="uid://bovcaf6jpj5ci" path="res://addons/ps1_rpg_menu/menu/rpg_window.gd" id="2_ikvow"]
+[ext_resource type="Script" uid="uid://c1kxaysqpxlry" path="res://addons/ps1_rpg_menu/menu/menu_list.gd" id="4_bbk1a"]
+[ext_resource type="Texture2D" uid="uid://1l8w822vlsd4" path="res://big_pack_portraits1/13.png" id="5_rp8ob"]
+[ext_resource type="Texture2D" uid="uid://cmbgjnsspjtje" path="res://big_pack_portraits1/3.png" id="6_rp8ob"]
+[ext_resource type="Texture2D" uid="uid://coxi3d68pkjv6" path="res://big_pack_portraits1/218.png" id="7_onyjw"]
+[ext_resource type="Script" uid="uid://buadrc8oinyjx" path="res://addons/ps1_rpg_menu/menu/dialogue_box.gd" id="11_4gpil"]
+
+[node name="BattleView" type="Control" unique_id=1227313145]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_pyihe")
+script = ExtResource("2_bw3vv")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1551524265]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_aabw7")
+expand_mode = 1
+stretch_mode = 3
+metadata/_edit_lock_ = true
+
+[node name="EnemiesSprites" type="VBoxContainer" parent="." unique_id=107767786]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 320)
+custom_maximum_size = Vector2(120, 500)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 25.0
+offset_top = -195.5
+offset_right = 125.0
+offset_bottom = 195.5
+grow_vertical = 2
+alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="EnemiesSprites" unique_id=1384025734]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("5_rp8ob")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton2" type="TextureButton" parent="EnemiesSprites" unique_id=1332727354]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("6_rp8ob")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PartySprites" type="VBoxContainer" parent="." unique_id=527202326]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 320)
+custom_maximum_size = Vector2(120, 500)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -195.5
+offset_right = -25.0
+offset_bottom = 195.5
+grow_horizontal = 0
+grow_vertical = 2
+alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="PartySprites" unique_id=626130618]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("7_onyjw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Bottom" type="HBoxContainer" parent="." unique_id=261887460]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -100.0
+offset_right = -200.0
+offset_bottom = -10.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+
+[node name="PartyStats" type="PanelContainer" parent="Bottom" unique_id=442356547]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 90)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+script = ExtResource("2_ikvow")
+title = "Party"
+
+[node name="PartyStatsGrid" type="GridContainer" parent="Bottom/PartyStats" unique_id=934304520]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("4_bbk1a")
+
+[node name="Names" type="PanelContainer" parent="Bottom" unique_id=836379483]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 90)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_ikvow")
+title = "Names"
+
+[node name="NamesGrid" type="GridContainer" parent="Bottom/Names" unique_id=739263371]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+script = ExtResource("4_bbk1a")
+
+[node name="ActionsBox" type="PanelContainer" parent="." unique_id=906482265]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(210, 98)
+custom_maximum_size = Vector2(230, 110)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 450.0
+offset_top = 400.0
+offset_right = -280.0
+offset_bottom = -30.0
+script = ExtResource("2_ikvow")
+title = "Actions"
+
+[node name="ActionsGrid" type="GridContainer" parent="ActionsBox" unique_id=1716732960]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("4_bbk1a")
+
+[node name="OptionsBox" type="PanelContainer" parent="." unique_id=1283672292]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(230, 110)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 300.0
+offset_top = 370.0
+offset_right = -300.0
+script = ExtResource("2_ikvow")
+title = "Options"
+
+[node name="OptionsGrid" type="GridContainer" parent="OptionsBox" unique_id=72607522]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("4_bbk1a")
+
+[node name="TurnDescription" type="PanelContainer" parent="." unique_id=1193850297]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -100.0
+offset_right = -200.0
+offset_bottom = -10.0
+grow_horizontal = 2
+script = ExtResource("11_4gpil")

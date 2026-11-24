@@ -11,6 +11,7 @@ public partial class CharacterDefinition : Resource
         PLAYER,
         AI
     }
+
     [Export]
     public string CharacterName { get; private set; }
     [Export]
@@ -25,4 +26,10 @@ public partial class CharacterDefinition : Resource
     public float BaseMP {  get; private set; }
     [Export]
     public Array<string> Actions { get; private set; }
+    [Export]
+    public Array<string> Attacks { get; private set; }
+    [Export]
+    public Array<string> Spells { get; private set; }
+    [Export]
+    public Array<string> Items { get; private set; }
 }

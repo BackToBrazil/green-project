@@ -42,9 +42,11 @@ folder_colors={
 "res://assets/": "pink",
 "res://assets/autoloads/": "blue",
 "res://assets/battle/": "green",
+"res://assets/battle/ui/": "orange",
 "res://assets/characters/": "red",
 "res://assets/dialog/": "yellow",
 "res://assets/gui/": "teal",
+"res://assets/infrastructure/": "red",
 "res://assets/world/": "orange",
 "res://dark_fantasy_asset_pack/": "green"
 }

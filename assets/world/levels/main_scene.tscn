@@ -14,8 +14,9 @@
 [ext_resource type="Script" uid="uid://bovcaf6jpj5ci" path="res://addons/ps1_rpg_menu/menu/rpg_window.gd" id="9_702vk"]
 [ext_resource type="Script" uid="uid://bwvke2vhk8i26" path="res://assets/gui/choice_menu_list.gd" id="10_yecn6"]
 [ext_resource type="Script" uid="uid://cwo5ql2n7ghc8" path="res://assets/battle/Encounter.cs" id="14_fmqv1"]
-[ext_resource type="Resource" uid="uid://utfeqkc61oky" path="res://assets/characters/player/player_definition.tres" id="15_fnx0c"]
+[ext_resource type="PackedScene" uid="uid://cxireqwpixx0v" path="res://assets/battle/battle_view.tscn" id="14_nyyns"]
 [ext_resource type="Resource" uid="uid://8wfqxiji6csj" path="res://assets/characters/dummy_definition.tres" id="16_kai2k"]
+[ext_resource type="Script" uid="uid://bvdxayg8p2pxw" path="res://assets/battle/BattleController.cs" id="19_pbupr"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_51pxq"]
 tile_data = PackedInt32Array(0, 262147, 0)
@@ -956,7 +957,7 @@ position = Vector2(510, 225)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1575569168]
 
-[node name="UI" type="Control" parent="CanvasLayer" unique_id=221310623 node_paths=PackedStringArray("DialogBox", "ChoiceMenu", "ChoiceGrid")]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=221310623 node_paths=PackedStringArray("DialogBox", "ChoiceMenu", "ChoiceGrid", "BattleView")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -968,6 +969,7 @@ script = ExtResource("7_0ft0v")
 DialogBox = NodePath("DialogBox")
 ChoiceMenu = NodePath("ChoiceMenu")
 ChoiceGrid = NodePath("ChoiceMenu/GridContainer")
+BattleView = NodePath("BattleView")
 
 [node name="DialogBox" type="PanelContainer" parent="CanvasLayer/UI" unique_id=683902120]
 visible = false
@@ -1006,35 +1008,21 @@ script = ExtResource("9_702vk")
 layout_mode = 2
 script = ExtResource("10_yecn6")
 
+[node name="BattleView" parent="CanvasLayer/UI" unique_id=1227313145 instance=ExtResource("14_nyyns")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
 [node name="Encounter" type="Marker2D" parent="." unique_id=749952780]
 position = Vector2(207, 284)
 script = ExtResource("14_fmqv1")
-Participants = Array[Object]([ExtResource("15_fnx0c"), ExtResource("16_kai2k"), ExtResource("16_kai2k")])
+Participants = Array[Object]([ExtResource("16_kai2k"), ExtResource("16_kai2k"), ExtResource("16_kai2k")])
 metadata/_custom_type_script = "uid://cwo5ql2n7ghc8"
 
-[node name="Encounter2" type="Marker2D" parent="." unique_id=1588827733]
-position = Vector2(207, 284)
-script = ExtResource("14_fmqv1")
-Participants = Array[Resource]([null])
-metadata/_custom_type_script = "uid://cwo5ql2n7ghc8"
-
-[node name="Encounter3" type="Marker2D" parent="." unique_id=1538907652]
-position = Vector2(207, 284)
-script = ExtResource("14_fmqv1")
-Participants = Array[Resource]([null])
-metadata/_custom_type_script = "uid://cwo5ql2n7ghc8"
-
-[node name="Encounter4" type="Marker2D" parent="." unique_id=362920905]
-position = Vector2(207, 284)
-script = ExtResource("14_fmqv1")
-Participants = Array[Resource]([null])
-metadata/_custom_type_script = "uid://cwo5ql2n7ghc8"
-
-[node name="Encounter5" type="Marker2D" parent="." unique_id=440933591]
-position = Vector2(207, 284)
-script = ExtResource("14_fmqv1")
-Participants = Array[Resource]([ExtResource("15_fnx0c"), ExtResource("16_kai2k")])
-metadata/_custom_type_script = "uid://cwo5ql2n7ghc8"
+[node name="BattleController" type="Node" parent="." unique_id=1625515947 node_paths=PackedStringArray("UI")]
+script = ExtResource("19_pbupr")
+UI = NodePath("../CanvasLayer/UI/BattleView")
+metadata/_custom_type_script = "uid://bvdxayg8p2pxw"
 
 [editable path="GameLevel/Sign"]
 [editable path="GameLevel/Sign2"]
