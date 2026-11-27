@@ -7,24 +7,31 @@ using System;
 using System.Threading.Tasks;
 namespace GreenProject.Battle.UI;
 
-public partial class BattleView : StateController, Mediator
+public partial class BattleView : StateController
 {
+    [Signal]
+    public delegate void ChosedCommandEventHandler();
+
     public VBoxContainer EnemiesSprites { get; private set; }
     public VBoxContainer PartySprites {  get; private set; }
     public GridContainer PartyGaugesGrid { get; private set; }
     public GridContainer PartyNamesGrid { get; private set; }
     public GridContainer ActionsGrid {  get; private set; }
-
-    public Array<BattleParticipant> Participants { get; private set; }
+    public BoxContainer Bottom {  get; private set; }
+    public GridContainer OptionsGrid {  get; private set; }
+    public PanelContainer TurnDescription { get; private set; }
     
+    public Array<BattleParticipant> Participants { get; private set; }
+    public Array<string> Actions = ["attacks", "spells", "items", "flee"];
+    public Dictionary<string, State> States = new Dictionary<string, State>();
+    public BattleParticipant SelectedMember = null;
+    public BattleParticipant SelectedTarget = null;
+    public string ActionChosen;
+    public string OptionChosen;
 
     private TextureRect _background;
-    public BoxContainer Bottom {  get; private set; }
-    private GridContainer _optionsGrid;
+    private bool _dialogIsOpen = false;
 
-    public Array<string> Actions = ["attacks", "spells", "items", "flee"];
-    private Array<PartyMemberActions> _partyMembers = new Array<PartyMemberActions>();
-    public Dictionary<string, State> States = new Dictionary<string, State>();
     public override void _EnterTree()
     {
         Initialization init = new Initialization(this);
@@ -32,6 +39,21 @@ public partial class BattleView : StateController, Mediator
 
         MemberSelection selection = new MemberSelection(this);
         States.Add("MemberSelection", selection);
+
+        ActionSelection action = new ActionSelection(this);
+        States.Add("ActionSelection", action);
+
+        OptionSelection option = new OptionSelection(this);
+        States.Add("OptionSelection", option);
+
+        TargetSelection target = new TargetSelection(this);
+        States.Add("TargetSelection", target);
+
+        Idle idle = new Idle(this);
+        States.Add("Idle", idle);
+
+        Dialog dialog = new Dialog(this);
+        States.Add("Dialog", dialog);
     }
 
     public override void _Ready()
@@ -42,29 +64,12 @@ public partial class BattleView : StateController, Mediator
         PartyNamesGrid = GetNode<GridContainer>("%NamesGrid");
         _background = GetNode<TextureRect>("%Background");
         Bottom = GetNode<BoxContainer>("%Bottom");
-
+        TurnDescription = GetNode<PanelContainer>("%TurnDescription");
 
         ActionsGrid = GetNode<GridContainer>("%ActionsGrid");
 
-        _optionsGrid = GetNode<GridContainer>("%OptionsGrid");
-        _optionsGrid.Call("set_items", Actions);
-    }
-
-    public void Notify(ButtonAdapter button, string message)
-    {
-        if (message == "chosen")
-        {
-            if(button.EventType == "actions")
-            {
-                foreach (PartyMemberActions member in _partyMembers)
-                {
-                    if (member.CharacterName == button.ButtonText)
-                    {
-                        member.OpenActionsWindow();
-                    }
-                }
-            }
-        }       
+        OptionsGrid = GetNode<GridContainer>("%OptionsGrid");
+        OptionsGrid.Call("set_items", Actions);
     }
 
     public async Task Initialize(Array<BattleParticipant> participants)
@@ -72,5 +77,53 @@ public partial class BattleView : StateController, Mediator
         Participants = participants;
         SetInitialState(States["Initialization"]);
         return;
+    }
+    
+    public async Task<Command> RequestCommand()
+    {
+
+        ChangeState(States["MemberSelection"]);
+        await ToSignal(States["TargetSelection"], TargetSelection.SignalName.TargetSelected);
+        return CreateCommand();
+    }
+
+    public async Task SayLine(string line)
+    {
+        if (!object.ReferenceEquals(State, States["Dialog"]))
+        {
+            GD.Print("CHANGING TO DIALOG STATE\n");
+            ChangeState(States["Dialog"]);
+        }
+
+        if (State is Dialog state)
+        {
+            GD.Print("SAYING LINE: " + line);
+            await state.SayLine(line);
+            return;
+        }
+    }
+
+    public void RemoveSprite(BattleParticipant participant)
+    {
+        if(participant.ControlType() == CharacterDefinition.Controller.AI)
+        {
+            foreach(Node node in EnemiesSprites.GetChildren())
+            {
+                if(node is ButtonAdapter enemy)
+                {
+                    if(enemy.Character.Instance == participant.Instance)
+                    {
+                        EnemiesSprites.RemoveChild(enemy);
+                        enemy.QueueFree();
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    private Command CreateCommand()
+    {
+        return new AttackCommand(SelectedMember, SelectedTarget, new PhysicalAttackAction(SelectedMember));
     }
 }

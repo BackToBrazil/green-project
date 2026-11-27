@@ -7,15 +7,15 @@ namespace GreenProject.Battle;
 
 public partial class BattleSession : Node
 {
-    private Queue _queue;
+    public Queue Queue { get; private set; } = null;
 
     public BattleSession()
     {
-        _queue = new Queue();
+        Queue = new Queue();
     }
     
     public async Task<Array<BattleParticipant>> Initialize(Array<int> participants)
     {
-        return await _queue.BuildQueue(participants);
+        return await Queue.BuildQueue(participants);
     }
 }

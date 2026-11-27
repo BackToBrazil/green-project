@@ -3,35 +3,23 @@ using GreenProject.Characters;
 using GreenProject.UI;
 using GreenProject.Battle.UI;
 using System;
+using System.Reflection.Metadata.Ecma335;
 namespace GreenProject.Infrastructure;
 
-public partial class ButtonAdapter : RefCounted
+public partial class ButtonAdapter : Button
 {
-    public string EventType {  get; private set; }
-    public string ButtonText { get; private set; }
-    private Mediator _client;
-    private int _index = -1;
-    private Button _button = null;
+    [Signal]
+    public delegate void OnChosenEventHandler(BattleParticipant character);
 
-    public ButtonAdapter(Mediator client, string eventType)
+    public BattleParticipant Character { get; private set; } = null;
+
+    public ButtonAdapter(BattleParticipant participant)
     {
-        _client = client;
-        EventType = eventType;
+        Character = participant;
     }
 
-    public void ConnectButton(GridContainer grid, string buttonText)
+    public override void _Ready()
     {
-        ButtonText = buttonText;
-
-        _button = (Button)grid.Call("add_item", ButtonText);
-        _index = (int)grid.Get("index");
-        grid.Connect("chosen", new Callable(this, MethodName.OnChosen));
+        Pressed += () => { EmitSignal(SignalName.OnChosen, Character); };
     }
-
-    private void OnChosen(int index)
-    {
-        if (index == _index)
-            _client.Notify(this, "chosen");
-    }
-
 }

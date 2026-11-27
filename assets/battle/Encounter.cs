@@ -31,10 +31,10 @@ public partial class Encounter : Marker2D, ISpawner
     public void SetInstances(Array<int> ids)
     {
         Instances = ids;
-        foreach (int id in Instances)
-        {
-            GD.Print(id);
-        }
-        GD.Print('\n');
+        //foreach (int id in Instances)
+        //{
+        //    GD.Print(id);
+        //}
+        //GD.Print('\n');
     }
 }

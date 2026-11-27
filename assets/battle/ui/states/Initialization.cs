@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using GreenProject.Characters;
 using System;
+using System.Runtime.Serialization;
 using System.Threading.Tasks;
 namespace GreenProject.Battle.UI;
 
@@ -17,20 +18,14 @@ public partial class Initialization : State
         UIBuilder builder = new UIBuilder(Context);
         foreach(BattleParticipant participant in Context.Participants)
         {
-            _ = builder.BuildParticipantDisplay(participant.Instance);
+            _ = builder.BuildParticipantDisplay(participant);
         }
         DisplayUI();
-        WaitInput();
     }
 
     public override void Exit()
     {
         
-    }
-
-    public override void WaitInput()
-    {
-        Context.ChangeState(Context.States["MemberSelection"]);
     }
 
     private void DisplayUI()
@@ -46,5 +41,7 @@ public partial class Initialization : State
 
         Context.PartyNamesGrid.Set("idle_cursor", false);
         Context.PartyNamesGrid.Set("active", false);
+
+        Context.ChangeState(Context.States["Idle"]);
     }
 }

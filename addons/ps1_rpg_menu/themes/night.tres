@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bt86sk4o28lff"]
 
-[ext_resource type="Texture2D" uid="uid://bat8o0s2f74nx" path="res://addons/ps1_rpg_menu/themes/night/band.png" id="3_band"]
 [ext_resource type="Texture2D" uid="uid://dwa0g4ihlsolb" path="res://addons/ps1_rpg_menu/themes/night/frame.png" id="4_frame"]
+[ext_resource type="StyleBox" uid="uid://cuh0fsyadxstd" path="res://addons/ps1_rpg_menu/themes/night/menu_item_hover.tres" id="4_namki"]
 [ext_resource type="Texture2D" uid="uid://bxr8k6lgbqqgr" path="res://addons/ps1_rpg_menu/themes/night/tab.png" id="5_tab"]
 [ext_resource type="Texture2D" uid="uid://dwhkrsqrgibgy" path="res://addons/ps1_rpg_menu/themes/night/trough.png" id="6_trough"]
 [ext_resource type="Texture2D" uid="uid://dvuydfj3hdx78" path="res://addons/ps1_rpg_menu/themes/night/slider_fill.png" id="8_slider_fill"]
@@ -27,19 +27,6 @@ content_margin_left = 3.0
 content_margin_top = 1.0
 content_margin_right = 4.0
 content_margin_bottom = 1.0
-
-[sub_resource type="StyleBoxTexture" id="sb_2"]
-content_margin_left = 3.0
-content_margin_top = 1.0
-content_margin_right = 4.0
-content_margin_bottom = 1.0
-texture = ExtResource("3_band")
-texture_margin_left = 3.0
-texture_margin_top = 2.0
-texture_margin_right = 3.0
-texture_margin_bottom = 2.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxTexture" id="sb_17"]
 content_margin_left = 0.0
@@ -246,7 +233,7 @@ CheckBox/icons/unchecked = ExtResource("13_checkbox_off")
 CheckBox/icons/unchecked_disabled = ExtResource("13_checkbox_off")
 CheckBox/styles/disabled = SubResource("sb_1")
 CheckBox/styles/disabled_mirrored = SubResource("sb_1")
-CheckBox/styles/focus = SubResource("sb_2")
+CheckBox/styles/focus = ExtResource("4_namki")
 CheckBox/styles/hover = SubResource("sb_1")
 CheckBox/styles/hover_mirrored = SubResource("sb_1")
 CheckBox/styles/hover_pressed = SubResource("sb_1")
@@ -346,15 +333,15 @@ MenuItem/constants/shadow_offset_x = 1
 MenuItem/constants/shadow_offset_y = 1
 MenuItem/styles/disabled = SubResource("sb_1")
 MenuItem/styles/disabled_mirrored = SubResource("sb_1")
-MenuItem/styles/focus = SubResource("sb_2")
-MenuItem/styles/hover = SubResource("sb_2")
-MenuItem/styles/hover_mirrored = SubResource("sb_2")
-MenuItem/styles/hover_pressed = SubResource("sb_2")
-MenuItem/styles/hover_pressed_mirrored = SubResource("sb_2")
+MenuItem/styles/focus = ExtResource("4_namki")
+MenuItem/styles/hover = ExtResource("4_namki")
+MenuItem/styles/hover_mirrored = ExtResource("4_namki")
+MenuItem/styles/hover_pressed = ExtResource("4_namki")
+MenuItem/styles/hover_pressed_mirrored = ExtResource("4_namki")
 MenuItem/styles/normal = SubResource("sb_1")
 MenuItem/styles/normal_mirrored = SubResource("sb_1")
-MenuItem/styles/pressed = SubResource("sb_2")
-MenuItem/styles/pressed_mirrored = SubResource("sb_2")
+MenuItem/styles/pressed = ExtResource("4_namki")
+MenuItem/styles/pressed_mirrored = ExtResource("4_namki")
 PanelContainer/styles/panel = SubResource("sb_3")
 ProgressBar/colors/font_color = Color(0.925, 0.933, 0.98, 1)
 ProgressBar/styles/background = SubResource("sb_5")

@@ -12,3 +12,6 @@ Sprites = ExtResource("2_csv8l")
 BaseHP = 100.0
 BaseMP = 50.0
 Actions = Array[String](["Attack"])
+Attacks = Array[String](["Fast Attack", "Heavy Attack"])
+Spells = Array[String](["Shield of Faith", "Holy Nova", "Seal of Command"])
+Items = Array[String](["Health Potion", "Mana Potion"])

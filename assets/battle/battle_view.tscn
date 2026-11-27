@@ -5,9 +5,13 @@
 [ext_resource type="Script" uid="uid://dvoegj21ub26b" path="res://assets/battle/ui/BattleView.cs" id="2_bw3vv"]
 [ext_resource type="Script" uid="uid://bovcaf6jpj5ci" path="res://addons/ps1_rpg_menu/menu/rpg_window.gd" id="2_ikvow"]
 [ext_resource type="Script" uid="uid://c1kxaysqpxlry" path="res://addons/ps1_rpg_menu/menu/menu_list.gd" id="4_bbk1a"]
+[ext_resource type="Texture2D" uid="uid://do6rgxnea4ery" path="res://big_pack_portraits1/13_pressed.png" id="5_e5xfn"]
 [ext_resource type="Texture2D" uid="uid://1l8w822vlsd4" path="res://big_pack_portraits1/13.png" id="5_rp8ob"]
+[ext_resource type="Texture2D" uid="uid://djibvbikyplup" path="res://big_pack_portraits1/13_disabled.png" id="6_4gpil"]
 [ext_resource type="Texture2D" uid="uid://cmbgjnsspjtje" path="res://big_pack_portraits1/3.png" id="6_rp8ob"]
+[ext_resource type="Texture2D" uid="uid://duwevkh2ngld1" path="res://big_pack_portraits1/13_focused.png" id="7_4gpil"]
 [ext_resource type="Texture2D" uid="uid://coxi3d68pkjv6" path="res://big_pack_portraits1/218.png" id="7_onyjw"]
+[ext_resource type="Theme" uid="uid://brjcifndasbgp" path="res://assets/new_theme.tres" id="9_4yydo"]
 [ext_resource type="Script" uid="uid://buadrc8oinyjx" path="res://addons/ps1_rpg_menu/menu/dialogue_box.gd" id="11_4gpil"]
 
 [node name="BattleView" type="Control" unique_id=1227313145]
@@ -47,13 +51,19 @@ offset_top = -195.5
 offset_right = 125.0
 offset_bottom = 195.5
 grow_vertical = 2
+theme = ExtResource("9_4yydo")
 alignment = 1
 
 [node name="TextureButton" type="TextureButton" parent="EnemiesSprites" unique_id=1384025734]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 0
 texture_normal = ExtResource("5_rp8ob")
+texture_pressed = ExtResource("5_e5xfn")
+texture_hover = ExtResource("7_4gpil")
+texture_disabled = ExtResource("6_4gpil")
+texture_focused = ExtResource("7_4gpil")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -64,6 +74,14 @@ size_flags_vertical = 3
 texture_normal = ExtResource("6_rp8ob")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="Button" type="Button" parent="EnemiesSprites" unique_id=883005476]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+icon = ExtResource("5_rp8ob")
+icon_alignment = 1
+expand_icon = true
 
 [node name="PartySprites" type="VBoxContainer" parent="." unique_id=527202326]
 unique_name_in_owner = true
@@ -82,6 +100,7 @@ offset_right = -25.0
 offset_bottom = 195.5
 grow_horizontal = 0
 grow_vertical = 2
+focus_behavior_recursive = 1
 alignment = 1
 
 [node name="TextureButton" type="TextureButton" parent="PartySprites" unique_id=626130618]

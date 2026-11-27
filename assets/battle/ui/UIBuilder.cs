@@ -1,5 +1,6 @@
 using Godot;
 using GreenProject.Characters;
+using GreenProject.Infrastructure;
 using System;
 using System.Threading.Tasks;
 using static Godot.Control;
@@ -14,26 +15,34 @@ public partial class UIBuilder : Node
         _client = client;
     }
 
-    public async Task BuildParticipantDisplay(CharacterInstance character)
+    public async Task BuildParticipantDisplay(BattleParticipant participant)
     {
-        CharacterDefinition.Controller type = character.Definition.Type;
+        CharacterDefinition definition = participant.Instance.Definition;
+        CharacterInstance instance = participant.Instance;
+        CharacterDefinition.Controller type = participant.Instance.Definition.Type;
 
-        await CreateSprite(character.Definition.Portrait, type);
-        await CreateGauge(character.CurrentHP, character.Definition.BaseHP, character.CurrentMP,
-            character.Definition.BaseMP, type);
+        await CreateSprite(participant);
+        await CreateGauge(instance.CurrentHP, definition.BaseHP, instance.CurrentMP,
+            definition.BaseMP, type);
 
         return;
     }
 
-    private async Task CreateSprite(Texture2D texture, CharacterDefinition.Controller type)
+    private async Task CreateSprite(BattleParticipant participant)
     {
-        TextureButton b = new TextureButton();
-        b.TextureNormal = texture;
-        b.IgnoreTextureSize = true;
-        b.StretchMode = TextureButton.StretchModeEnum.KeepAspectCentered;
+        //TextureButton b = new TextureButton();
+        //b.TextureNormal = texture;
+        //b.IgnoreTextureSize = true;
+        //b.StretchMode = TextureButton.StretchModeEnum.KeepAspectCentered;
+        //b.SizeFlagsVertical = TextureButton.SizeFlags.ExpandFill;
+
+        ButtonAdapter b = new ButtonAdapter(participant);
+        b.Icon = participant.Instance.Definition.Portrait;
+        b.ExpandIcon = true;
+        b.IconAlignment = HorizontalAlignment.Center;
         b.SizeFlagsVertical = TextureButton.SizeFlags.ExpandFill;
 
-        if (type == CharacterDefinition.Controller.AI)
+        if (participant.Instance.Definition.Type == CharacterDefinition.Controller.AI)
             _client.EnemiesSprites.AddChild(b);
         else
             _client.PartySprites.AddChild(b);

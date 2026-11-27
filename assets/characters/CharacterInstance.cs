@@ -13,5 +13,7 @@ public partial class CharacterInstance : RefCounted
     {
         Definition = definition;
         ID = id;
+        CurrentHP = Definition.BaseHP;
+        CurrentMP = Definition.BaseMP;
     }
 }

@@ -26,10 +26,37 @@ public partial class Queue : Node
                 Participants.Add(participant);
             }
         }
-        PrintQueue();
+        //PrintQueue();
         return Participants;
     }
 
+    public void RemoveFromQueue(BattleParticipant participant)
+    {
+        Participants.Remove(participant);
+    }
+
+    public Array<BattleParticipant> GetParticipantsOfType(CharacterDefinition.Controller controller)
+    {
+        Array<BattleParticipant> newList = new Array<BattleParticipant>();
+
+        foreach (BattleParticipant participant in Participants)
+        {
+            if (participant.ControlType() == controller)
+                newList.Add(participant);
+        }
+        return newList;
+    }
+
+    public void AdvanceQueue()
+    {
+        if (Participants.Count > 1)
+        {
+            BattleParticipant old = Participants[0];
+            Participants.RemoveAt(0);
+            Active = Participants[0];
+            Participants.Add(old);
+        }
+    }
 
     private void PrintQueue()
     {
